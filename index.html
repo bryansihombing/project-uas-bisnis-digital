@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>RAVEN ROBUX STORE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="brand-wrap">
+    <svg class="logo-svg" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45"/>
+      <text x="50%" y="62%" text-anchor="middle">R</text>
+    </svg>
+    <span class="brand">RAVEN ROBUX STORE</span>
+  </div>
+  <div id="userArea"></div>
+</header>
+
+<section class="hero">
+  <h1>Top Up Robux Cepat & Aman</h1>
+  <p>Layanan top up Robux terpercaya untuk semua player Roblox</p>
+</section>
+
+<section class="product">
+  <h2>Paket Robux</h2>
+
+  <div class="cards">
+    <div class="card badge">
+      <span class="tag">Best Seller</span>
+      <h3>400 Robux</h3>
+      <p class="price">Rp 75.000</p>
+      <button onclick="buyRobux('400 Robux',75000)">Beli</button>
+    </div>
+
+    <div class="card badge">
+      <span class="tag">Populer</span>
+      <h3>800 Robux</h3>
+      <p class="price">Rp 140.000</p>
+      <button onclick="buyRobux('800 Robux',140000)">Beli</button>
+    </div>
+
+    <div class="card">
+      <h3>1700 Robux</h3>
+      <p class="price">Rp 280.000</p>
+      <button onclick="buyRobux('1700 Robux',280000)">Beli</button>
+    </div>
+  </div>
+</section>
+
+<!-- AUTH MODAL -->
+<div class="modal" id="authModal">
+  <div class="modal-box glass">
+
+    <div class="tab">
+      <span id="loginTab" class="active" onclick="switchAuth('login')">Login</span>
+      <span id="registerTab" onclick="switchAuth('register')">Register</span>
+    </div>
+
+    <div id="loginForm">
+      <input id="loginUser" placeholder="Username">
+      <input id="loginPass" type="password" placeholder="Password">
+      <button onclick="login()">Masuk</button>
+    </div>
+
+    <div id="registerForm" class="hidden">
+      <input id="regUser" placeholder="Username">
+      <input id="regPass" type="password" placeholder="Password">
+      <button onclick="register()">Daftar</button>
+    </div>
+
+    <span class="close" onclick="closeModal()">Tutup</span>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+</body>
+</html>

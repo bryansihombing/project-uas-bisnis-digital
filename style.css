@@ -1,0 +1,151 @@
+:root{
+  --blue:#00cfff;
+  --dark:#0b1220;
+  --card:rgba(20,30,50,.6);
+  --text:#e5e7eb;
+}
+
+body{
+  margin:0;
+  font-family:Arial;
+  background:
+  linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.85)),
+  url("https://i.pinimg.com/736x/1d/f8/25/1df8256199ffcd2ac1c8172bd9072a3f.jpg");
+  background-size:cover;
+  color:var(--text);
+}
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  padding:15px 30px;
+  background:rgba(0,0,0,.6);
+  backdrop-filter:blur(10px);
+}
+
+.brand-wrap{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo-svg{
+  width:42px;
+  height:42px;
+  fill:var(--blue);
+}
+
+.logo-svg text{
+  fill:#000;
+  font-size:52px;
+  font-weight:bold;
+}
+
+.hero{
+  text-align:center;
+  padding:80px 20px;
+}
+
+.cards{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:14px;
+  width:220px;
+  text-align:center;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 0 25px var(--blue);
+}
+
+.glass{
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,.15);
+}
+
+.price{color:var(--blue)}
+
+button{
+  background:var(--blue);
+  border:none;
+  padding:10px;
+  width:100%;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:12px;
+}
+
+.badge .tag{
+  background:red;
+  padding:4px 8px;
+  border-radius:6px;
+  font-size:12px;
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  backdrop-filter:blur(8px);
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-box{
+  width:320px;
+  padding:30px;
+  border-radius:16px;
+  animation:fadeUp .4s ease;
+}
+
+.tab{
+  display:flex;
+  justify-content:space-around;
+  margin-bottom:20px;
+}
+
+.tab span{
+  cursor:pointer;
+  opacity:.6;
+}
+
+.tab .active{
+  opacity:1;
+  border-bottom:2px solid var(--blue);
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin:12px 0;
+  border-radius:8px;
+  border:none;
+}
+
+.close{
+  display:block;
+  margin-top:18px;
+  text-align:center;
+  cursor:pointer;
+  opacity:.7;
+}
+
+.hidden{display:none}
+
+.status.pending{color:orange}
+.status.success{color:lime}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}

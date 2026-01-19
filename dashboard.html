@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Dashboard <span id="username"></span></h2>
+<div id="history"></div>
+
+<script>
+const user = localStorage.getItem("currentUser");
+if(!user) location.href="index.html";
+
+username.innerText = user;
+
+const orders = JSON.parse(localStorage.getItem("orders")) || [];
+const history = document.getElementById("history");
+
+const myOrders = orders.filter(o=>o.user===user);
+
+if(myOrders.length===0){
+  history.innerHTML="<p>Belum ada riwayat order</p>";
+}
+
+myOrders.reverse().forEach(o=>{
+  history.innerHTML+=`
+    <div class="card glass">
+      <h3>${o.paket}</h3>
+      <p>ID: ${o.id}</p>
+      <p>Roblox: ${o.roblox}</p>
+      <p>${o.date}</p>
+      <span class="status ${o.status}">${o.status}</span>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>

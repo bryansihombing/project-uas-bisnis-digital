@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Admin Panel</h2>
+<div id="adminOrders"></div>
+
+<script>
+const orders = JSON.parse(localStorage.getItem("orders")) || [];
+const box = document.getElementById("adminOrders");
+
+orders.forEach((o,i)=>{
+  box.innerHTML+=`
+  <div class="card glass">
+    <p>${o.id}</p>
+    <p>User: ${o.user}</p>
+    <p>${o.paket}</p>
+    <p>${o.roblox}</p>
+    <span class="status ${o.status}">${o.status}</span>
+    <button onclick="updateStatus(${i})">Sukses</button>
+  </div>`;
+});
+
+function updateStatus(i){
+  orders[i].status="success";
+  localStorage.setItem("orders",JSON.stringify(orders));
+  location.reload();
+}
+</script>
+
+</body>
+</html>
